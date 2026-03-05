@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Category</title>
+<style>
+body{
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#0d47a1,#42a5f5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    width:400px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:15px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#0d47a1;
+    color:white;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+button:hover{
+    background:#002171;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Add Category</h2>
+
+<form method="POST">
+{% csrf_token %}
+<input type="text" name="name" placeholder="Category Name" required>
+<button type="submit">Save Category</button>
+</form>
+
+</div>
+
+</body>
+</html>

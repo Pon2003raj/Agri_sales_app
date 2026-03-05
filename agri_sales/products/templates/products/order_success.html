@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: green;
+        }
+        a {
+            text-decoration: none;
+            color: white;
+            background: #2e7d32;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>✅ Order Placed Successfully</h2>
+    <p><b>{{ product.name }}</b> ordered</p>
+    <p>Price: ₹ {{ product.price }}</p>
+
+    <br>
+    <a href="{% url 'product_list' %}">Back to Home</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agri Farm Sales App</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#2ecc71,#27ae60);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:50px;
+    border-radius:15px;
+    text-align:center;
+    width:400px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#2c3e50;
+}
+
+p{
+    color:#555;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:block;
+    text-decoration:none;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.login-btn{
+    background:#3498db;
+    color:white;
+}
+
+.login-btn:hover{
+    background:#2980b9;
+}
+
+.admin-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+.admin-btn:hover{
+    background:#c0392b;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🌾 Agri Farm Sales App</h1>
+    <p>Welcome to Agriculture Equipment Sales System</p>
+
+    <a href="{% url 'login' %}" class="btn login-btn">User Login</a>
+    <a href="/adminpanel/" class="btn admin-btn">Admin Panel</a>
+
+</div>
+
+</body>
+</html>

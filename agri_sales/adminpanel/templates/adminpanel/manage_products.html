@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Products</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1b5e20,#0d47a1);
+    padding:40px;
+    color:#fff;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h2{
+    font-size:28px;
+}
+
+.add-btn{
+    padding:12px 22px;
+    background:#00c853;
+    border-radius:30px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.add-btn:hover{
+    transform:scale(1.05);
+    background:#00e676;
+}
+
+.table-container{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:14px;
+    text-align:left;
+}
+
+th{
+    border-bottom:2px solid rgba(255,255,255,0.4);
+}
+
+tr:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* IMAGE STYLE */
+.product-img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.product-img:hover{
+    transform:scale(1.8);
+    z-index:10;
+}
+
+/* BUTTONS */
+.action-btn{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    text-decoration:none;
+    color:#fff;
+    margin-right:5px;
+}
+
+.edit-btn{background:#ff9800;}
+.delete-btn{background:#e53935;}
+
+.no-data{
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h2>🌾 Product Management</h2>
+    <a href="{% url 'admin_dashboard' %}" class="add-btn">← Back to Dashboard</a>
+    <a href="{% url 'add_product' %}" class="add-btn">+ Add Product</a>
+</div>
+
+<div class="table-container">
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Image</th>   <!-- NEW -->
+    <th>Name</th>
+    <th>Price</th>
+    <th>Actions</th>
+</tr>
+
+{% for product in products %}
+<tr>
+    <td>{{ product.id }}</td>
+
+    <td>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="product-img">
+        {% else %}
+            No Image
+        {% endif %}
+    </td>
+
+    <td>{{ product.name }}</td>
+    <td>₹ {{ product.price }}</td>
+    <td>
+        <a href="{% url 'edit_product' product.id %}" class="action-btn edit-btn">Edit</a>
+        <a href="{% url 'delete_product' product.id %}" class="action-btn delete-btn"
+           onclick="return confirm('Are you sure?')">Delete</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5" class="no-data">No Products Available</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</body>
+</html>

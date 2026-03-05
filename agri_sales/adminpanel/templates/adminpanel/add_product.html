@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Product</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1b5e20,#66bb6a);
+    padding:20px;
+}
+
+.form-card{
+    width:500px;
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.25);
+    animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.form-card h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1b5e20;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    font-size:14px;
+    display:block;
+    margin-bottom:6px;
+    color:#333;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+    border-color:#2e7d32;
+    box-shadow:0 0 8px rgba(46,125,50,0.3);
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:80px;
+}
+
+.image-preview{
+    width:100%;
+    height:150px;
+    margin-top:10px;
+    border-radius:10px;
+    object-fit:cover;
+    display:none;
+}
+
+.submit-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:#2e7d32;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    background:#1b5e20;
+    transform:translateY(-2px);
+}
+
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:#1b5e20;
+    text-decoration:none;
+}
+
+.back-link:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:550px){
+    .form-card{
+        width:100%;
+    }
+}
+
+.dashboard-link{
+    display:inline-block;
+    margin-bottom:15px;
+    color:#1b5e20;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.dashboard-link:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-card">
+ <a href="{% url 'admin_dashboard' %}" class="dashboard-link">← Back to Dashboard</a>   
+
+<h2>🌾 Add New Product</h2>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="input-group">
+<label>Product Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="input-group">
+<label>Price</label>
+<input type="number" name="price" required>
+</div>
+
+<div class="input-group">
+<label>Description</label>
+<textarea name="description" required></textarea>
+</div>
+
+<div class="input-group">
+<label>Category</label>
+<select name="category" required>
+<option value="">Select Category</option>
+{% for category in categories %}
+<option value="{{ category.id }}">{{ category.name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="input-group">
+<label>Product Image</label>
+<input type="file" name="image" accept="image/*" onchange="previewImage(event)" required>
+<img id="preview" class="image-preview">
+</div>
+
+<button type="submit" class="submit-btn">Save Product</button>
+
+</form>
+
+<a href="{% url 'admin_products' %}" class="back-link">← Back to Products</a>
+
+</div>
+
+<script>
+function previewImage(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('preview');
+        output.src = reader.result;
+        output.style.display = "block";
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #134E5E, #71B280);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 20px;
+            font-size: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 40%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(0,0,0,0.3);
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .completed { background: #00c853; }
+        .pending { background: #ff9800; }
+        .cancelled { background: #f44336; }
+    </style>
+</head>
+<body>
+
+<h2>📊 Total Order History</h2>
+
+<div class="stats">
+    <div class="card">
+        <h3>Total Orders</h3>
+        <h1>{{ total_orders }}</h1>
+    </div>
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h1>₹ {{ total_revenue }}</h1>
+    </div>
+</div>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Product</th>
+    <th>Amount</th>
+    <th>Status</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>#{{ order.id }}</td>
+    <td>{{ order.user.username }}</td>
+    <td>{{ order.product.name }}</td>
+    <td>₹ {{ order.total_price }}</td>
+    <td>
+        {% if order.status == "Completed" %}
+            <span class="badge completed">Completed</span>
+        {% elif order.status == "Pending" %}
+            <span class="badge pending">Pending</span>
+        {% else %}
+            <span class="badge cancelled">{{ order.status }}</span>
+        {% endif %}
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No Orders Found</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

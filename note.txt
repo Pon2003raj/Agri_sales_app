@@ -1,0 +1,50 @@
+run file : http://127.0.0.1:8000/login/
+admin file run :http://127.0.0.1:8000/admin/
+
+
+rzp_test_SELMAAtAcBRL5R
+eeHAQOeiQIUMEnBfKQFy7TNw
+
+username :pon2003raj
+password: pon2003raj
+
+admin :  admin
+password:pon2003raj
+
+
+
+
+accounts/
+ └── templates/
+     └── accounts/
+         ├── login.html
+         └── register.html
+products/
+ └── templates/
+     └── products/
+         ├── product_list.html
+         └── product_detail.html
+
+├── admin_panel/                # Custom Admin App
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│
+│   ├── templates/
+│   │   └── admin_panel/
+│   │       ├── login.html
+│   │       ├── dashboard.html
+│   │       ├── products.html
+│   │       ├── add_product.html
+│   │       ├── edit_product.html
+│   │       ├── orders.html
+│   │       ├── edit_order.html
+│   │       ├── users.html
+│   │       └── base.html
+│
+│   └── static/
+│       └── admin_panel/

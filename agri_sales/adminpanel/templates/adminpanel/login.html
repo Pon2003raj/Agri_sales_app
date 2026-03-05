@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1b5e20,#43a047);
+}
+
+/* LOGIN CARD */
+.login-card{
+    width:380px;
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.login-card h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1b5e20;
+    font-size:28px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:14px;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border-color:#2e7d32;
+    box-shadow:0 0 6px rgba(46,125,50,0.4);
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:#2e7d32;
+    border:none;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#1b5e20;
+    transform:translateY(-2px);
+}
+
+/* ERROR MESSAGE */
+.error{
+    margin-top:15px;
+    text-align:center;
+    color:#d32f2f;
+    font-size:14px;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+    color:#777;
+}
+</style>
+</head>
+<body>
+
+<div class="login-card">
+
+    <h2>🌾 Admin Login</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Enter Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Enter Password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    {% for message in messages %}
+        <div class="error">{{ message }}</div>
+    {% endfor %}
+
+    <div class="footer">
+        Agri Farm Sales Admin Panel 🚜
+    </div>
+
+</div>
+
+</body>
+</html>
